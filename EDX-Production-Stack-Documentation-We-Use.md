@@ -1,0 +1,1 @@
+This is EDX Production Stack Documentation We found useful. Cited from the EDX Google Discussion Groups.
