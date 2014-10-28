@@ -1,0 +1,1 @@
+At times updating the EDX application leaves other key components needing recovery.  The following describes what may happen after updating the EDX platform. If after visiting the discussion board and finding a 500 internal server error you can perform **sudo /edx/bin/update cs_comments_service master** (Where **master** is an available repository branch). 
