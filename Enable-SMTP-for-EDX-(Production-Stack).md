@@ -131,4 +131,41 @@ Once Webmin is installed we will need to change the password. To do so, use /usr
 
 The **next steps** come from an article found at http://koray.me/smtp-relaying-outgoing-mail-in-postfix-using-webmin/ . We will go over these steps. As mentioned in the tutorial we will ‘need postfix packaged with mailutils and sendemail’ for the EDX configurations. Use “sudo apt-get install postfix mailutils sendemail”. The next step requires us to ‘Open Postfix Mail Server module via Webmin and choose the “SMTP Authentication And Encryption” option, then enter the server name and your login credentials:’
 
-Still editing...
+![Webmin SMTP step 1](http://eddytest.comeze.com/imagesEDX/smtp1.png)
+
+Next we need to “Go back to the module index and choose “Virtual Domains” and select the “Domain mapping lookup tables” option, then the “…” button:”
+
+![Webmin SMTP step 2](http://eddytest.comeze.com/imagesEDX/smtp2.png)
+
+A popup will appear. In the “mapping file” field enter “/etc/postfix/generic” then click save. 
+
+Then “Go back to Module Index again and back to Virtual Domains to make sure the settings are processed. Then click the “Add a new mapping” link below. Enter a name and an email address:”
+
+![Webmin SMTP step 3](http://eddytest.comeze.com/imagesEDX/smtp3.png)
+
+The above step needs to be repeated for every email address that is forwarding mail with the SMTP configuration.
+
+“The last step will be to modify the configuration file. So open “**Edit Config Files**” page from the module index to bring up the “/etc/postfix/main.cf” file and edit it:”
+
+Simply add a new line “smtp_sasl_auth_enable=yes” before the line of: “smtp_sasl_password_maps”
+
+Next “Add the Client TLS Parameters to the end of the file, with a new line character at the end”:
+
+![SMTP3](http://eddytest.comeze.com/imagesEDX/smtp4.png)
+
+Finally we can test our Postfix mail settings using sendmail and not to forget EDX.  With sendemail you have two options: regular text emails and emails with attachments. 
+
+Using a regular text email (Example shows the email address already mapped):
+
+**sendemail -f sender@example.com -t recipient@example.com -m "Message Body" -u "Message Subject"**
+
+**sendemail -f seneca.cdot.edx@gmail.com -t recipient@example.com -m "Message Body" -u "Message Subject"**
+
+Sending Attachments (Example in blue shows the email address already mapped):
+
+**sendemail -f sender@example.com -t recipient@example.com -m "Message Body" -u "Message Subject" -a file1 file2 file3**
+
+
+**sendemail -f seneca.cdot.edx@gmail.com -t recipient@example.com -m "Message Body" -u "Message Subject" -a file1 file2 file3**
+
+You can register an account on EDX and wait for an email. Surprise, you should have received an activation! This is because EDX comes configured to use POSTFIX at localhost port 25.
