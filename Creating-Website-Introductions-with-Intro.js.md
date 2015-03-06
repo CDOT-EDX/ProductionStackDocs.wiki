@@ -33,3 +33,16 @@ We also need a way to tell what part of the site we are on, so that we can load 
 Once that is done we can actually get the introduction working. The following `<script>` has a working introduction for the front page:
 
 `https://gist.github.com/echanna/8ca91baffa0dfeb4c0ee`
+
+After adding this JavaScript to the HTML it is important to "Gather" the EDX assets.  You can do this by 
+
+> Compiling assets manually
+
+To compile javascript and css outside of the update script run the following commands:
+
+    sudo -H -u edxapp bash
+    source /edx/app/edxapp/edxapp_env
+    cd /edx/app/edxapp/edx-platform
+    paver update_assets cms --settings=aws
+    paver update_assets lms --settings=aws
+ 
