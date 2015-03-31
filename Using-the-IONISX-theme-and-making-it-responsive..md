@@ -15,8 +15,8 @@ The theme only works for the LMS (this where the student logs in.  The CMS is fo
 
 * accessing the **/edx/app/edxapp/lms.env.json** and changing these variables:
 
-USE_CUSTOM_THEME: true
-THEME_NAME: "ionisx"
+    `USE_CUSTOM_THEME: true`<br>
+    `THEME_NAME: "ionisx"`
 
 next:
 *    sudo -H -u edxapp bash
