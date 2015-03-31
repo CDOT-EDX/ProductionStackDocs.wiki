@@ -1,0 +1,28 @@
+# Get The IONISX Theme #
+
+The first step is to get the IONISX Theme from [the official IONISX theme repository](https://github.com/IONISx/edx-theme). Follow the installation steps there.  If anything these are steps that can help:
+
+    cd /edx/app/edxapp/themes/
+    sudo wget https://github.com/IONISx/edx-theme/archive/master.zip
+    sudo unzip master.zip
+    sudo cp -a edx-theme-master/ ionisx/
+    cd ionisx/
+    **sudo** npm install -g grunt-cli bower
+    **sudo** npm install
+    **sudo** bower install --allow-root
+
+The theme only works for the LMS (this where the student logs in.  The CMS is for the staff).  To make edx gather the theme other steps include:
+
+* accessing the **/edx/app/edxapp/lms.env.json** and changing these variables:
+
+USE_CUSTOM_THEME: true
+THEME_NAME: "ionisx"
+
+next:
+*    sudo -H -u edxapp bash
+*    source /edx/app/edxapp/edxapp_env
+*    cd /edx/app/edxapp/edx-platform
+*    paver update_assets cms --settings=aws
+*    paver update_assets lms --settings=aws
+
+This is a way of installing the IONISX theme.
