@@ -18,7 +18,7 @@ The theme only works for the LMS (this where the student logs in.  The CMS is fo
     `USE_CUSTOM_THEME: true`<br>
     `THEME_NAME: "ionisx"`
 
-next:
+next Compile assets manually:
 *    sudo -H -u edxapp bash
 *    source /edx/app/edxapp/edxapp_env
 *    cd /edx/app/edxapp/edx-platform
@@ -26,3 +26,15 @@ next:
 *    paver update_assets lms --settings=aws
 
 This is a way of installing the IONISX theme.
+
+<br>
+
+Next we can brand this theme with a logo, big and small.  This can be done with jQuery.
+
+<br>
+
+Just add this code to the end of the **"theme-footer.html"** [**"theme-footer Gist"**](https://gist.github.com/3f96336beab44aca726a.git)
+
+<br>
+
+Finally you may want to Compile assets manually again to make sure.
