@@ -33,7 +33,7 @@ Next we can brand this theme with a logo, big and small.  This can be done with 
 
 <br>
 
-Just add this code to the end of the **"theme-footer.html"** [**"theme-footer Gist"**](https://gist.github.com/3f96336beab44aca726a.git)
+Just add this code to the end of the **"theme-footer.html"** [**"theme-footer Gist"**](https://gist.github.com/echanna/3f96336beab44aca726a)
 
 <br>
 
