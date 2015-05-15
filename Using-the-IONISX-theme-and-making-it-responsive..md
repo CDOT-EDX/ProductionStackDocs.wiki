@@ -42,3 +42,8 @@ Just add this code to the end of the **"theme-footer.html"** [**"theme-footer Gi
 <br>
 
 Finally you may want to Compile assets manually again to make sure.
+
+Also do:
+
+    sudo /edx/bin/supervisorctl restart edxapp:
+    sudo /edx/bin/supervisorctl restart edxapp_worker:
