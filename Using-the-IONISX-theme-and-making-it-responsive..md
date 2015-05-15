@@ -7,9 +7,11 @@ The first step is to get the IONISX Theme from [the official IONISX theme reposi
     sudo unzip master.zip
     sudo cp -a edx-theme-master/ ionisx/
     cd ionisx/
-    **sudo** npm install -g grunt-cli bower
-    **sudo** npm install
-    **sudo** bower install --allow-root
+    sudo npm install -g grunt-cli bower
+    sudo npm install
+    sudo bower install --allow-root
+
+Depending on your FullStack, you may have noticed that the "themes" folder does not exist in the "edxapp" folder. You can simply create this folder!
 
 The theme only works for the LMS (this where the student logs in.  The CMS is for the staff).  To make edx gather the theme other steps include:
 
