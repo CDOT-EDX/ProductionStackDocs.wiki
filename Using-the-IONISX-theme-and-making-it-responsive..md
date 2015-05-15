@@ -13,6 +13,8 @@ The first step is to get the IONISX Theme from [the official IONISX theme reposi
 
 Depending on your FullStack, you may have noticed that the "themes" folder does not exist in the "edxapp" folder. You can simply create this folder!
 
+    mkdir -p themes
+
 The theme only works for the LMS (this where the student logs in.  The CMS is for the staff).  To make edx gather the theme other steps include:
 
 * accessing the **/edx/app/edxapp/lms.env.json** and changing these variables:
