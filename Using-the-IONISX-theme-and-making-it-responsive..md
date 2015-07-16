@@ -26,7 +26,6 @@ next Compile assets manually:
 *    sudo -H -u edxapp bash
 *    source /edx/app/edxapp/edxapp_env
 *    cd /edx/app/edxapp/edx-platform
-*    paver update_assets cms --settings=aws
 *    paver update_assets lms --settings=aws
 
 This is a way of installing the IONISX theme.
