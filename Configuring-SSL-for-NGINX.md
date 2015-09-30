@@ -3,7 +3,7 @@ These are some quick instructions on how to configure SSL for the Production Sta
 #Overview
 Edx is composed mainly of the LMS (Student View) and the CMS (Studio View). These are considered their own apps/sites so edx splits them up as sites using different nginx configuration files.
 
-The configuration files are usually located within `/edx/app/nginx/sites-available` and are labeled as `cmd` and `lms`
+The configuration files are usually located within `/edx/app/nginx/sites-available` and are labeled as `cms` and `lms`
 
 ## Default LMS and CMS nginx configurations
 
