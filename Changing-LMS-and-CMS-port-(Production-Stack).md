@@ -19,17 +19,17 @@ Or
 
 There is also a manual way to configure the LMS and CMS ports. The blog post at http://iambusychangingtheworld.blogspot.ca/2014/03/edx-platform-to-run-cms-at-port-80.html mentions how to do this. In the EDX application instance at **/edx/app/nginx/sites-available/** are the sites been hosted for the EDX instance; both LMS and CMS. For example in the server block of the CMS server file the port can be changed to 80:
 
-`upstream cms-backend {`
-            `server 127.0.0.1:8010 fail_timeout=0;`
-    `}`
+```
+upstream cms-backend {
+  server 127.0.0.1:8010 fail_timeout=0;
+}
 
-`server {`
-  `# CMS configuration file for nginx, templated by ansible`
-
-    `listen 80 ;`
-
-  `server_name ~^((stage|prod)-)?studio\..*;`
-
+server {
+  # CMS configuration file for nginx, templated by ansible
+  listen 80 ;
+  server_name ~^((stage|prod)-)?studio\..*;
+}
+```
 
 next do : 
 * sudo service nginx restart
