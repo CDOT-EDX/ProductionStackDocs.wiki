@@ -474,3 +474,5 @@ Here is what the end result should look like with the above updates.
 
 # Notes
 Keep in mind, anytime the server is reinstalled or updated it will wipe the configurations so always keep a backup of your nginx configurations. Open edX uses Ansible to generate the nginx configurations when building the server so it will rewrite. It seems like the Ansible script has limits to SSL configurations, it can be enabled but things such as redirect and changing ports isn't simple to do. This document will be updated if a better Ansible solution is found.
+
+Also keep in mind that nginx wants the crt file to be in pem (text) not binary (der) format.  If you get an error restarting nginx, check that your crt file format and convert if it needed.  [This Article](http://info.ssl.com/article.aspx?id=12149) provides the details.
